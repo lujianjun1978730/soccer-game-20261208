@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derby Dash — 5-a-Side Soccer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage" aria-label="Derby Dash soccer game">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <section id="menu" class="panel" aria-labelledby="game-title">
+    <p class="kicker">5-A-SIDE · 90-SECOND MATCHES</p>
+    <h1 id="game-title">DERBY DASH</h1>
+    <p class="matchup"><span class="azure">AZURE FC</span> <span class="vs">vs</span> <span class="crimson">CRIMSON UTD</span></p>
+    <p class="blurb">You are Azure FC. Beat the Crimson AI over one 90-second match:
+      dribble, pass, charge your shots, time your tackles — and mind the fouls.</p>
+    <div class="difficulty" role="group" aria-label="Difficulty">
+      <button type="button" class="diff" data-diff="easy">Easy</button>
+      <button type="button" class="diff selected" data-diff="normal">Normal</button>
+      <button type="button" class="diff" data-diff="hard">Hard</button>
+    </div>
+    <button type="button" id="start-btn" class="primary">▶ Kick Off</button>
+    <ul class="controls-list">
+      <li><kbd>WASD</kbd>/<kbd>←↑↓→</kbd> move · <kbd>Shift</kbd> sprint</li>
+      <li><kbd>Space</kbd> hold &amp; release — shoot (charge = power)</li>
+      <li><kbd>X</kbd> pass · <kbd>C</kbd> tackle · <kbd>Q</kbd> switch player</li>
+      <li><kbd>P</kbd> pause · <kbd>M</kbd> mute</li>
+    </ul>
+  </section>
+
+  <section id="pause" class="panel hidden" aria-labelledby="pause-title">
+    <h2 id="pause-title">PAUSED</h2>
+    <p class="blurb" id="pause-score">Azure 0 — 0 Crimson</p>
+    <button type="button" id="resume-btn" class="primary">Resume</button>
+    <button type="button" id="restart-btn">Restart Match</button>
+    <button type="button" id="quit-btn">Back to Menu</button>
+  </section>
+
+  <section id="fulltime" class="panel hidden" aria-labelledby="ft-title">
+    <p class="kicker">FULL TIME</p>
+    <h2 id="ft-title">AZURE WIN!</h2>
+    <p class="final-score" id="ft-score">3 — 2</p>
+    <table class="stats" id="ft-stats" aria-label="Match statistics"></table>
+    <button type="button" id="rematch-btn" class="primary">↻ Rematch</button>
+    <button type="button" id="ft-menu-btn">Back to Menu</button>
+  </section>
+
+  <button type="button" id="mute-btn" aria-label="Toggle sound">🔊</button>
+</main>
+<script src="src/random.js"></script>
+<script src="src/config.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
